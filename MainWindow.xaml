@@ -1,0 +1,71 @@
+﻿<Window x:Class="panel.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:panel"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="750" Width="1000">
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            
+                
+                    <Setter Property="FontWeight" Value="{Binding TextWeight}"/>
+                    <Setter Property="Text" Value="{Binding DisplayText}" />
+                    <Setter Property="FontStyle" Value="{Binding TextStyle}" />
+                    <Setter Property="TextDecorations" Value="{Binding TextDecoration}" />
+                    <Setter Property="Background" Value="{Binding BackgroundColor}" />
+                    <Setter Property="Foreground" Value="{Binding TextColor}" />
+                    <Setter Property="FontSize" Value="{Binding TextSize}" />
+
+
+        </Style>
+        
+    </Window.Resources>
+    <Grid>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.Column="0" Margin="15">
+            <Label Content="Szövegszereksztő" />
+            <TextBox Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}" />
+            <Label Content="Formázott szöveg" />
+            <TextBlock Text="{Binding Text}" />
+            <CheckBox IsChecked="{Binding IsBold}" Content="Félkövér"/>
+            <CheckBox IsChecked="{Binding IsUppercase}" Content="Nagybetűs"/>
+            <CheckBox IsChecked="{Binding IsItalic}" Content="Dőlt"/>
+            <CheckBox IsChecked="{Binding IsUnderlined}" Content="Aláhúzott"/>
+            <ComboBox SelectedValue="{Binding BackgroundColor}" SelectedValuePath="Content">
+                <ComboBoxItem Content="White" />
+                <ComboBoxItem Content="Black" />
+                <ComboBoxItem Content="Red" />
+                <ComboBoxItem Content="Green" />
+                <ComboBoxItem Content="Blue" />
+            </ComboBox>
+            <ComboBox SelectedValue="{Binding TextColor}" SelectedValuePath="Content">
+                <ComboBoxItem Content="Black" />
+                <ComboBoxItem Content="White" />
+                <ComboBoxItem Content="Red" />
+                <ComboBoxItem Content="Green" />
+                <ComboBoxItem Content="Blue" />
+            </ComboBox>
+            <Slider Value="{Binding TextSize}" Minimum="12" Maximum="55" TickFrequency="1" IsSelectionRangeEnabled="True"/>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Margin="15">
+            <Label Content="{Binding IsBold}"/>
+            <Label Content="{Binding IsUppercase}"/>
+            <Label Content="{Binding IsItalic}"/>
+            <Label Content="{Binding IsUnderlined}"/>
+            <Label Content="{Binding BackgroundColor}"/>
+            <Label Content="{Binding TextColor}"/>
+            <Label Content="{Binding TextSize}"/>
+            <Label Content="{Binding TextLength}"/>
+        </StackPanel>
+
+
+
+
+    </Grid>
+</Window>
